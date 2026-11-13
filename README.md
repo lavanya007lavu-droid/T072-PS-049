@@ -141,7 +141,7 @@ python -m compileall -q returns_engine
 ### Run All Automated Tests
 
 ```powershell
-python -m unittest discover -s tests -v
+python -m pytest -q
 ```
 
 ### Process the Official Teacher Sample Pack

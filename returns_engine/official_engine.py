@@ -526,11 +526,15 @@ class OfficialEngine:
             return
 
         if case["reason"] == "DAMAGED_IN_TRANSIT":
-            # The supplied orders.csv has no declared_value column. Until the
-            # coordinator confirms the intended basis, price_paid is used as
-            # the available declared-value proxy. The Rs 5,000 cap is applied.
+            # BR-33: the eligible courier claim is price paid minus recovery,
+            # limited by declared value and the Rs 5,000 cap. The sample
+            # orders.csv has no declared_value column, so price_paid remains
+            # the documented fallback until the coordinator confirms the source.
             declared_value = money(order.get("declared_value", order["price_paid"]))
-            case["courier_claim"] = min(loss, declared_value, money("5000.00"))
+            eligible_loss = max(ZERO, price - case["recovery_amount"])
+            case["courier_claim"] = min(
+                eligible_loss, declared_value, money("5000.00")
+            )
             case["platform_loss"] = max(ZERO, loss - case["courier_claim"])
             case["loss_bearer"] = "COURIER"
         elif case["reason"] in {"DEFECTIVE", "WRONG_ITEM"}:
