@@ -254,3 +254,4 @@ Before final submission, check the Git working tree, commit all pending changes 
 The supplied sample pack is a development test set. It does not include expected output files, so an exact comparison with official expected outputs has not been performed. The organiser's separate hidden evaluation input remains the final correctness test.
 
 For project-related queries, reply to the organiser on the same email thread, as instructed.
+https://drive.google.com/file/d/15PGyzJTH6qA0ei8UN-tdRhE-ax0nJhMf/view?usp=drivesdk
